@@ -1,0 +1,136 @@
+services:
+  web:
+    image: 'nginx:1.31-alpine'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - type: bind
+        source: ./site/index.html
+        target: /usr/share/nginx/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Hermes Personal Assistant</title>
+          <link rel="stylesheet" href="/style.css">
+          </head>
+          <body>
+          <main>
+            <h1>Hermes Personal Assistant</h1>
+            <p>Hermes is a private, self-hosted assistant run by Barış Tok for personal use. It is not offered to the public and no other people's accounts are connected to it.</p>
+            <p>With the owner's permission, Hermes connects to the owner's Google account to read and send email, manage calendar events, and work with Drive files, Docs, Sheets and contacts on request.</p>
+            <h2>Policies</h2>
+            <ul>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Service</a></li>
+            </ul>
+          </main>
+          <footer>&copy; 2026 Barış Tok &middot; <a href="https://www.baristok.com">baristok.com</a></footer>
+          </body>
+          </html>
+      - type: bind
+        source: ./site/privacy/index.html
+        target: /usr/share/nginx/html/privacy/index.html
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Privacy Policy - Hermes Personal Assistant</title>
+          <link rel="stylesheet" href="/style.css">
+          </head>
+          <body>
+          <main>
+            <p><a href="/">&larr; Hermes Personal Assistant</a></p>
+            <h1>Privacy Policy</h1>
+            <p>Last updated: 7 December 2026</p>
+
+            <h2>Who this applies to</h2>
+            <p>Hermes is a personal assistant used only by its owner, Barış Tok. It is not available to the public. The only Google account connected to it is the owner's own account.</p>
+
+            <h2>What data Hermes accesses</h2>
+            <p>When the owner signs in with Google and grants permission, Hermes can access, from that account only:</p>
+            <ul>
+              <li>Gmail messages (read, send, and label or archive),</li>
+              <li>Google Calendar events,</li>
+              <li>Google Drive files, Google Docs and Google Sheets,</li>
+              <li>Google Contacts (read only).</li>
+            </ul>
+
+            <h2>How the data is used</h2>
+            <p>The data is used only to carry out tasks the owner asks for, such as summarizing new email, finding a file or adding a calendar event. It is not used for advertising, it is not sold, and it is not shared with anyone else.</p>
+            <p>To answer a request, the relevant text may be sent to the AI model provider the assistant uses to generate a reply. It is sent only for that request.</p>
+
+            <h2>Storage and security</h2>
+            <p>The Google sign-in token is stored on the owner's private server with file permissions limited to the assistant. Access to the server and the assistant's panel is restricted to the owner. Hermes does not keep a separate copy of Google data. Content it reads may appear in the owner's own conversation history with the assistant, which is stored on the same private server.</p>
+
+            <h2>Google API Services User Data Policy</h2>
+            <p>Hermes's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+            <h2>Removing access</h2>
+            <p>Access can be removed at any time from the Google account's <a href="https://myaccount.google.com/permissions">third-party access page</a>. When access is removed, the stored token stops working and Hermes can no longer reach the account.</p>
+
+            <h2>Contact</h2>
+            <p>Questions about this policy can be sent through <a href="https://www.baristok.com">baristok.com</a>.</p>
+          </main>
+          <footer>&copy; 2026 Barış Tok &middot; <a href="/">Home</a> &middot; <a href="/terms/">Terms of Service</a></footer>
+          </body>
+          </html>
+      - type: bind
+        source: ./site/terms/index.html
+        target: /usr/share/nginx/html/terms/index.html
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Terms of Service - Hermes Personal Assistant</title>
+          <link rel="stylesheet" href="/style.css">
+          </head>
+          <body>
+          <main>
+            <p><a href="/">&larr; Hermes Personal Assistant</a></p>
+            <h1>Terms of Service</h1>
+            <p>Last updated: 7 December 2026</p>
+
+            <h2>Use</h2>
+            <p>Hermes is a private assistant built and used only by its owner, Barış Tok. It is not offered as a service to anyone else, and no one else may sign in to it or connect an account to it.</p>
+
+            <h2>No warranty</h2>
+            <p>Hermes is provided as is, for personal use, without any warranty.</p>
+
+            <h2>Google data</h2>
+            <p>Data accessed from Google is handled as described in the <a href="/privacy/">Privacy Policy</a>.</p>
+
+            <h2>Changes</h2>
+            <p>These terms may be updated at any time. The date above shows the latest version.</p>
+
+            <h2>Contact</h2>
+            <p>Questions can be sent through <a href="https://www.baristok.com">baristok.com</a>.</p>
+          </main>
+          <footer>&copy; 2026 Barış Tok &middot; <a href="/">Home</a> &middot; <a href="/privacy/">Privacy Policy</a></footer>
+          </body>
+          </html>
+      - type: bind
+        source: ./site/style.css
+        target: /usr/share/nginx/html/style.css
+        content: |
+          body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2328; background: #fff; }
+          main { max-width: 680px; margin: 0 auto; padding: 48px 20px 24px; }
+          h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 16px; }
+          h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+          a { color: #0b57d0; }
+          footer { max-width: 680px; margin: 0 auto; padding: 24px 20px 48px; color: #59636e; font-size: .9rem; border-top: 1px solid #e5e7eb; }
+          @media (prefers-color-scheme: dark) {
+            body { color: #e6edf3; background: #0d1117; }
+            a { color: #7aa7ff; }
+            footer { color: #9198a1; border-color: #30363d; }
+          }
